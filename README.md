@@ -20,7 +20,7 @@
 - `lib/client.js`（client 半）：`__ModuleLoader__.load` 自注册；设置 →「设计模式参考库」页：
   硬闸门开关（顶部）、语言二级标签 + `+` 新建自定义语言（`^[a-z][a-z0-9-]*$`，java 内置不可删）、
   每语言三可配项（开源地址/本地地址/索引文件）、仓库状态卡 + 拉取更新。
-- `config.json`：自管 JSON `{gateEnabled, languages:{<lang>:{remoteUrl,localPath,indexFile}}}`，
+- 配置 `~/.dsh/jdpatterns/config.json`（兼容读取旧插件目录内的 `config.json`）：自管 JSON `{gateEnabled, languages:{<lang>:{remoteUrl,localPath,indexFile}}}`，
   不依赖 settings 服务（避免热重载竞态）。
 
 ## 安装
@@ -56,6 +56,9 @@ mnemon 文档 dsh-jdpatterns-v2-f764c2bc.md + 开发范式记忆完整重建。
 - 适配 dsh 0.2.1-rc.2：`package.json` 增补 `dsh.manifestVersion: 1`、
   `engines.dsh: >=0.2.1-rc.2 <0.3.0`、peer 下限对齐；工具观察 `exec.signal`；
   只读工具声明 `isConcurrencySafe`；抽出纯函数核心并补齐单测。
+
+2026-12-28 v0.4.0-rc.1.3：
+- 配置迁到 `~/.dsh/jdpatterns/config.json`（仍兼容读取旧插件目录 `config.json`），Git 安装/更新不再丢失本机配置；新增 config path 回归测试，测试 19 → 20。
 
 2026-12-28 v0.4.0-rc.1.2：
 - 修复更新遇到本地提交分叉时直接失败：先尝试 `ff-only`；工作区干净且本地提交与上游分叉时自动 `rebase` 到 `origin/<branch>` 保留本地提交；有未提交改动时明确拒绝且不改文件，rebase 冲突则自动中止恢复原状。
