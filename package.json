@@ -1,6 +1,6 @@
 {
   "name": "dsh-jdpatterns",
-  "version": "3.3.0",
+  "version": "0.4.0-rc.1.1",
   "description": "设计模式参考库：本地设计模式参考仓库（java-design-patterns 等）的目录/阅读/更新工具，带 tools/pre-execute 执行层硬闸门强制触发",
   "type": "module",
   "main": "lib/index.js",
@@ -42,7 +42,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.5",

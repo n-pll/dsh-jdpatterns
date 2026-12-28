@@ -1,4 +1,4 @@
-# dsh-jdpatterns · 设计模式参考库（v3.3）
+# dsh-jdpatterns · 设计模式参考库
 
 静态自研 DSH 插件：把本地设计模式参考仓库（java-design-patterns 等）接入 DSH——
 目录检索、模块阅读（README+全源码含测试）、git ff-only 更新，并在执行层以硬闸门
@@ -25,8 +25,11 @@
 
 ## 安装
 
-用 `install-jdpatterns.ps1`（脱离宿主执行）：给 web profile 的 package.json 加
-`link:` 依赖与 bundles 行，再 `pnpm install --prefer-offline`，最后走静默闸门重启宿主。
+```sh
+dsh plugin --profile web add github:n-pll/dsh-jdpatterns
+```
+
+重启宿主后生效。
 
 ## 测试
 
@@ -53,6 +56,10 @@ mnemon 文档 dsh-jdpatterns-v2-f764c2bc.md + 开发范式记忆完整重建。
 - 适配 dsh 0.2.1-rc.2：`package.json` 增补 `dsh.manifestVersion: 1`、
   `engines.dsh: >=0.2.1-rc.2 <0.3.0`、peer 下限对齐；工具观察 `exec.signal`；
   只读工具声明 `isConcurrencySafe`；抽出纯函数核心并补齐单测。
+
+2026-12-28 v0.4.0-rc.1.1：
+- 版本控制与 DSH 对齐：完整沿用 DSH 版本 `0.4.0-rc.1`，末尾 `.1` 为自身迭代后缀；
+  `engines.dsh` 收紧为 `>=0.4.0-rc.1 <0.5.0-0`。
 
 2026-12-28 v3.3：
 - 适配 dsh 0.4.0-rc.1：profile 启动按 `engines.dsh` 准入，v3.2 的区间
