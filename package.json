@@ -1,6 +1,6 @@
 {
   "name": "dsh-jdpatterns",
-  "version": "0.4.0-rc.1.1",
+  "version": "0.4.0-rc.1.2",
   "description": "设计模式参考库：本地设计模式参考仓库（java-design-patterns 等）的目录/阅读/更新工具，带 tools/pre-execute 执行层硬闸门强制触发",
   "type": "module",
   "main": "lib/index.js",

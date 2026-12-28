@@ -1,7 +1,7 @@
 # dsh-jdpatterns · 设计模式参考库
 
 静态自研 DSH 插件：把本地设计模式参考仓库（java-design-patterns 等）接入 DSH——
-目录检索、模块阅读（README+全源码含测试）、git ff-only 更新，并在执行层以硬闸门
+目录检索、模块阅读（README+全源码含测试）、git 更新（优先 ff-only，分叉且工作区干净时自动 rebase 本地提交），并在执行层以硬闸门
 强制「写 .java 前先查模式库」。
 
 ## 组件
@@ -56,6 +56,10 @@ mnemon 文档 dsh-jdpatterns-v2-f764c2bc.md + 开发范式记忆完整重建。
 - 适配 dsh 0.2.1-rc.2：`package.json` 增补 `dsh.manifestVersion: 1`、
   `engines.dsh: >=0.2.1-rc.2 <0.3.0`、peer 下限对齐；工具观察 `exec.signal`；
   只读工具声明 `isConcurrencySafe`；抽出纯函数核心并补齐单测。
+
+2026-12-28 v0.4.0-rc.1.2：
+- 修复更新遇到本地提交分叉时直接失败：先尝试 `ff-only`；工作区干净且本地提交与上游分叉时自动 `rebase` 到 `origin/<branch>` 保留本地提交；有未提交改动时明确拒绝且不改文件，rebase 冲突则自动中止恢复原状。
+- 新增 updateRepo 回归测试（分叉 rebase、脏工作区保护、冲突回滚），测试 16 → 19 条。
 
 2026-12-28 v0.4.0-rc.1.1：
 - 版本控制与 DSH 对齐：完整沿用 DSH 版本 `0.4.0-rc.1`，末尾 `.1` 为自身迭代后缀；
