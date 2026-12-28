@@ -1,4 +1,4 @@
-# dsh-jdpatterns · 设计模式参考库（v3.2）
+# dsh-jdpatterns · 设计模式参考库（v3.3）
 
 静态自研 DSH 插件：把本地设计模式参考仓库（java-design-patterns 等）接入 DSH——
 目录检索、模块阅读（README+全源码含测试）、git ff-only 更新，并在执行层以硬闸门
@@ -53,3 +53,17 @@ mnemon 文档 dsh-jdpatterns-v2-f764c2bc.md + 开发范式记忆完整重建。
 - 适配 dsh 0.2.1-rc.2：`package.json` 增补 `dsh.manifestVersion: 1`、
   `engines.dsh: >=0.2.1-rc.2 <0.3.0`、peer 下限对齐；工具观察 `exec.signal`；
   只读工具声明 `isConcurrencySafe`；抽出纯函数核心并补齐单测。
+
+2026-12-28 v3.3：
+- 适配 dsh 0.4.0-rc.1：profile 启动按 `engines.dsh` 准入，v3.2 的区间
+  （最高 `0.3.x`）导致插件整包被跳过；`engines.dsh` 增补
+  `>=0.4.0-rc.1 <0.5.0-0`，版本升至 3.3.0。
+- 逐项复核 0.4.0-rc.1 契约未变：`defineTool` / `ctx.tools.register` /
+  `tools/pre-execute`·`post-execute` waterfall / `systemPrompt.section` /
+  `webServer.register(exact)` / `ctx.fs.resolve`·`contains` /
+  `createUserMessage`（session format v4 生产者自有 source kind）、
+  客户端 `settings.section` 槽与 `__ModuleLoader__.load` 惰性 CJS 形态；
+  16 条单测在 0.4.0-rc.1 宿主包下全绿（新增 manifest 准入/client 槽注册回归）。
+- 本地联调依赖链接 `~/.dsh/profiles/node_modules` 原指向已不存在的
+  v24.22.2 宿主包（悬空软链，单测报 ERR_MODULE_NOT_FOUND），已改指当前
+  v24.24.0 宿主 node_modules。
